@@ -1,27 +1,31 @@
 <div align="center">
 
-# 🔐 Cipher Scope
+# Cipher Scope
 
-### Canivete suíço de segurança com dashboard web em tempo real
+### Quebra de hashes paralela e distribuída em Go, com dashboard web em tempo real
 
-Quebra hashes, decodifica dados, extrai senhas do Chrome e muito mais.
+Projeto acadêmico de **Computação Paralela**: ataques de dicionário, regras e força bruta repartidos entre
+goroutines e entre máquinas (master/worker via TCP), com progresso ao vivo por SSE. Escrito em Go puro — roda em
+Linux, Windows, macOS, ARM e TV Box.
 
-**Escrito em Go puro — roda em Linux, Windows, macOS, ARM e TV Box.**
+[![Go](https://github.com/JonathanMar/cipher-scope/actions/workflows/go.yml/badge.svg)](https://github.com/JonathanMar/cipher-scope/actions/workflows/go.yml)
+![Go](https://img.shields.io/badge/Go-1.22+-00ADD8?logo=go&logoColor=white)
+![Plataformas](https://img.shields.io/badge/roda%20em-Linux%20%C2%B7%20Windows%20%C2%B7%20macOS%20%C2%B7%20ARM-blue)
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
 
-<p>
-  <img src="https://img.shields.io/badge/Go-1.22+-00ADD8?style=for-the-badge&logo=go&logoColor=white">
-  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS%20%7C%20ARM-blue?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Tests-38%20PASS-success?style=for-the-badge">
-  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge">
-</p>
+*English: parallel & distributed hash cracking in Go (goroutines + TCP workers) for parallel-computing studies, with a real-time web dashboard.*
 
 </div>
 
+> ⚠️ **Uso autorizado apenas.** Ferramenta para testes de segurança autorizados, CTFs, recuperação de senhas
+> próprias e fins educacionais. O uso não autorizado contra sistemas de terceiros é ilegal e antiético. Veja o
+> [aviso legal](#aviso-legal).
+
 ---
 
-# 📸 Interface
+# Interface
 
-## 📊 Dashboard Principal
+## Dashboard Principal
 
 <p>
 
@@ -38,7 +42,7 @@ Dashboard em tempo real com:
 
 ---
 
-## 🔓 Hash Cracker
+## Hash Cracker
 
 <p>
 
@@ -54,7 +58,7 @@ Suporte a:
 
 ---
 
-## 🌐 Extrator de Senhas do Chrome
+## Extrator de Senhas do Chrome
 
 <p>
 
@@ -69,7 +73,7 @@ Permite:
 - realizar auditorias, recuperação de credenciais próprias e análises forenses autorizadas diretamente pelo dashboard.
 ---
 
-## 🛠️ Ferramentas Integradas
+## Ferramentas Integradas
 
 <p>
 
@@ -87,7 +91,7 @@ Inclui:
 - extração de credenciais do Chrome.
 
 ---
-## ✨ Funcionalidades
+## Funcionalidades
 
 | Categoria | Funcionalidade |
 |-----------|---------------|
@@ -102,7 +106,7 @@ Inclui:
 
 ---
 
-## 🛠️ Instalação do Go (pré-requisito)
+## Instalação do Go (pré-requisito)
 
 ### Linux x86_64 (PC comum)
 
@@ -153,7 +157,7 @@ go version
 
 ---
 
-## 🚀 Como Usar
+## Como Usar
 
 ### Opção 1 — Usar binário pré-compilado (mais fácil para TV Box)
 
@@ -195,7 +199,7 @@ O dashboard abre automaticamente em `http://localhost:8080`.
 
 ---
 
-## 📺 Guia completo — Rodando na TV Box
+## Guia completo — Rodando na TV Box
 
 > Testado em **Tanix TX6** (Allwinner H6, ARM64) com Linux/Android + Termux.  
 > Funciona em qualquer TV Box com ARM64 ou ARM32.
@@ -209,7 +213,7 @@ Existem dois modos de uso:
 
 ---
 
-### 🖥️ Modo Standalone — TV Box como servidor do dashboard
+### Modo Standalone — TV Box como servidor do dashboard
 
 Neste modo a TV Box roda o Cipher Scope completo e você acessa o dashboard de qualquer dispositivo na rede.
 
@@ -258,7 +262,7 @@ http://192.168.0.113:8080
 
 ---
 
-### 🖧 Modo Distribuído — Master (PC) + Workers (TV Boxes)
+### Modo Distribuído — Master (PC) + Workers (TV Boxes)
 
 Neste modo o PC divide o espaço de combinações e as TV Boxes fazem o trabalho pesado em paralelo.
 
@@ -277,7 +281,7 @@ Neste modo o PC divide o espaço de combinações e as TV Boxes fazem o trabalho
 └──────────────────────────────────────────────┘
 ```
 
-#### 🖥️ No Master (PC principal)
+#### No Master (PC principal)
 
 O master coordena o ataque e distribui as tarefas para os workers.
 
@@ -308,7 +312,7 @@ Depois que todos os workers conectarem, o ataque inicia automaticamente e o resu
 
 ---
 
-#### 📺 Nos Workers (cada TV Box)
+#### Nos Workers (cada TV Box)
 
 Cada TV Box baixa o binário e conecta ao master.
 
@@ -346,7 +350,7 @@ ssh usuario@192.168.0.113 "tail -f worker.log"
 
 ---
 
-#### 📋 Resumo rápido — Ordem de inicialização
+#### Resumo rápido — Ordem de inicialização
 
 ```
 1. [PC]   go run ./master -addr :9000         ← inicia primeiro
@@ -359,7 +363,7 @@ ssh usuario@192.168.0.113 "tail -f worker.log"
 
 ---
 
-### 🔌 Gerenciar TV Box via SSH (do PC)
+### Gerenciar TV Box via SSH (do PC)
 
 ```bash
 # Copiar binário para a TV Box
@@ -378,7 +382,7 @@ ssh usuario@192.168.0.113 "pkill cipher-scope-arm64"
 
 ---
 
-### ⚠️ Erros comuns e soluções
+### Erros comuns e soluções
 
 | Erro | Causa | Solução |
 |------|-------|---------|
@@ -391,7 +395,7 @@ ssh usuario@192.168.0.113 "pkill cipher-scope-arm64"
 
 ---
 
-## 📦 Cross-compile (compilar na sua máquina, rodar na TV Box)
+## Cross-compile (compilar na sua máquina, rodar na TV Box)
 
 ```bash
 # ARM64 — TV Boxes modernas (Amlogic S905X3+, Rockchip RK3318, RK3399...)
@@ -409,9 +413,9 @@ scp cipher-scope-arm64 usuario@192.168.x.x:~/
 ---
 
 
-## 🗂️ Dashboard — Abas
+## Dashboard — Abas
 
-### 📊 Dashboard (ataque)
+### Dashboard (ataque)
 
 | Painel | Funcionalidade |
 |--------|---------------|
@@ -423,14 +427,14 @@ scp cipher-scope-arm64 usuario@192.168.x.x:~/
 | **Resultado** | Banner de sucesso/falha com a senha encontrada |
 | **Log** | Histórico com timestamp + botão **Exportar .txt** |
 
-### 🔧 Ferramentas
+### Ferramentas
 
 | Ferramenta | Formatos |
 |-----------|---------|
 | **Encode / Decode** | Base64, URL, Hexadecimal, Binário |
 | **Identificador de Hash** | MD5, NTLM, SHA1, SHA256, SHA512 |
 
-### 🌐 Chrome
+### Chrome
 
 Upload do arquivo `Login Data` do Chrome para extrair senhas salvas:
 - **Linux:** `~/.config/google-chrome/Default/Login Data`
@@ -441,7 +445,7 @@ Upload do arquivo `Login Data` do Chrome para extrair senhas salvas:
 
 ---
 
-## 🔐 Hashes suportados
+## Hashes suportados
 
 | Tipo | Tamanho | Uso comum |
 |------|---------|-----------|
@@ -453,7 +457,7 @@ Upload do arquivo `Login Data` do Chrome para extrair senhas salvas:
 
 ---
 
-## ⚔️ Modos de Ataque
+## Modos de Ataque
 
 | Modo | Descrição |
 |------|-----------|
@@ -465,7 +469,7 @@ Upload do arquivo `Login Data` do Chrome para extrair senhas salvas:
 
 ---
 
-## 🔌 API REST
+## API REST
 
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
@@ -522,7 +526,7 @@ curl -X POST http://localhost:8080/api/stop
 
 ---
 
-## 🖧 Modo Distribuído (Master / Worker)
+## Modo Distribuído (Master / Worker)
 
 O master divide o espaço de combinações entre os workers automaticamente.
 
@@ -577,7 +581,7 @@ go run ./worker -master 192.168.0.100:9000 -workers 4
 ---
 
 
-## 🧪 Testes
+## Testes
 
 ```bash
 # Rodar todos os testes
@@ -591,7 +595,7 @@ go test ./crypto/... ./core/... ./server/... -v
 
 ---
 
-## 🗂️ Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 cipher-scope/
@@ -618,7 +622,7 @@ cipher-scope/
 
 ---
 
-## ⚠️ Aviso Legal
+## Aviso Legal
 
 Esta ferramenta é destinada exclusivamente a **testes de segurança autorizados**, **CTFs**, **recuperação de senhas próprias** e fins educacionais.
 
@@ -626,6 +630,6 @@ O uso não autorizado contra sistemas de terceiros é ilegal e antiético. O aut
 
 ---
 
-## 📄 Licença
+## Licença
 
 MIT © [JonathanMar](https://github.com/JonathanMar)
