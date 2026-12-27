@@ -1,6 +1,6 @@
 <div align="center">
 
-# Cipher Scope
+# 🔐 Cipher Scope
 
 ### Quebra de hashes paralela e distribuída em Go, com dashboard web em tempo real
 
